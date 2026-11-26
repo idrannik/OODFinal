@@ -11,5 +11,5 @@
 package com.example.service;
 
 public class GameTimer {
-    
+    private int remainingSeconds;
 }

@@ -12,11 +12,10 @@ import	javafx.scene.image.Image;
 
 public class Player {
     private String id;
+    private String username;
     private int score;
     private int matches;
-    private String username;
     private Image avatar;
-    private boolean turnStatus;
 
 
 }

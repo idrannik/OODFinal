@@ -9,6 +9,8 @@
 
 package com.example.model;
 
-public class DIfficulty {
+    public enum Difficulty{
+        EASY, MEDIUM, HARD
+    }
     
-}
+

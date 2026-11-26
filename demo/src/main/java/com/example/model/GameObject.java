@@ -11,27 +11,31 @@ package com.example.model;
 import	javafx.scene.image.Image;
 
 
-public class GameObject<T> {
-    private boolean faceup;
-    private String type;
+public class GameObject {
+    public enum State {
+        HIDDEN, REVEALED, MATCHED
+    }
+    public enum ObjectType {
+        STAR, CIRCLE, TRIANGLE, HEART, GEM, DIAMOND, CROSS, MOON, 
+    }
+    private ObjectType type;
     private Image img;
-    private String owner;
-    private String matchState;
+    private Player owner;
+    private State state = State.HIDDEN;
 
-    public GameObject(boolean faceup, String type) {
-        this.faceup = faceup;
+    public GameObject(ObjectType type) {
         this.type = type;
     }
-    public boolean isFaceup() {
-        return faceup;
+    public State getState() {
+        return state;
     }
-    public void setFaceup(boolean faceup) {
-        this.faceup = faceup;
+    public void setTileState(State state) {
+        this.state = state;
     }
-    public String getType() {
+    public ObjectType getType() {
         return type;
     }
-    public void setObject(String type) {
+    public void setObject(ObjectType type) {
         this.type = type;
     }
 

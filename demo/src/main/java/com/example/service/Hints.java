@@ -10,6 +10,9 @@
 
 package com.example.service;
 
-public class Hint {
-    
+public interface Hints {
+
+    public int getRemainingHints();
+
+    public void getHint();
 }

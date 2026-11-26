@@ -8,7 +8,14 @@
 */
 
 package com.example.model;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class Board {
-    
+    ArrayList<GameObject> tiles = new ArrayList<>();
+    private int rows;
+    private int columns;
+
+
+
 }

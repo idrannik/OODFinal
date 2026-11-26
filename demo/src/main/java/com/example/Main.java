@@ -22,7 +22,6 @@ import javafx.stage.Stage;
 public class Main extends Application {
 @Override
 public void start(Stage primaryStage) {
-Object<T> obj1 = new Object(false, Circle circle);
 Pane pane = new Pane();
 pane.setPrefWidth(1000);
 pane.setPrefHeight(700);
