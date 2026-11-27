@@ -59,7 +59,7 @@ public class Animation {
     }
 
     public static void fadeIn(Node node){
-        FadeTransition in = new FadeTransition(Duration.millis(duration), node);
+        FadeTransition in = new FadeTransition(Duration.millis(500), node);
         in.setFromValue(0.0);
         in.setToValue(1.0);
         in.play();

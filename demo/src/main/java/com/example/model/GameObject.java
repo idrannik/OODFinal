@@ -16,7 +16,25 @@ public class GameObject {
         HIDDEN, REVEALED, MATCHED
     }
     public enum ObjectType {
-        STAR, CIRCLE, TRIANGLE, HEART, GEM, DIAMOND, CROSS, MOON, 
+        STAR("/imgs/star.png"), 
+        CIRCLE("/imgs/circle.png"),
+        TRIANGLE("/imgs/triangle.png"),
+        HEART("/imgs/heart.png"),
+        GEM("/imgs/gem.png"),
+        DIAMOND("/imgs/diamond.png"),
+        CROSS("/imgs/cross.png"),
+        MOON("/imgs/moon.png");
+
+        private final String imagePath;
+
+        ObjectType(String imagePath) {
+            this.imagePath = imagePath;
+        }
+
+        public String getImagePath() {
+            return imagePath;
+        }
+
     }
     private ObjectType type;
     private Image img;
@@ -25,6 +43,7 @@ public class GameObject {
 
     public GameObject(ObjectType type) {
         this.type = type;
+        this.img = new Image (getClass().getResourceAsStream(type.getImagePath()));
     }
     public State getState() {
         return state;
@@ -37,6 +56,10 @@ public class GameObject {
     }
     public void setObject(ObjectType type) {
         this.type = type;
+    }
+
+    public Image getImage() {
+        return img;
     }
 
 
