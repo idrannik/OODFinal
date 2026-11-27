@@ -30,7 +30,7 @@ public abstract class GameHandler {
     }
 
     public boolean checkMatch(GameObject obj){
-        if(obj = other.obj){
+        if( = obj){
             return true;
         }
 
