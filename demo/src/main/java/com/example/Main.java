@@ -11,7 +11,9 @@ package com.example;
 
 import com.example.model.GameObject;
 import com.example.service.Animation;
+import com.example.view.InterfaceHandler;
 import com.example.view.TileView;
+import com.example.model.Board;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -48,59 +50,54 @@ cardContainer.setPrefHeight(80);
 cardContainer.setPrefWidth(80);
 cardContainer.setPadding(new Insets(20, 20, 20, 20));
 cardContainer.setCursor(Cursor.HAND);
+
 Pane pane = new Pane();
 pane.setPrefWidth(1000);
-pane.setPrefHeight(700);
+pane.setPrefHeight(800);
 pane.setPadding(new Insets(5, 5, 5, 5));
+
+Board board = new Board();
+board.generateBoard();
+
+InterfaceHandler ui = new InterfaceHandler();
+pane.getChildren().add(ui.generateGrid(board));
 
 Rectangle card = new Rectangle(100, 150, Color.LIGHTSTEELBLUE);
 cardContainer.getChildren().addAll(card, cardImage);
 cardContainer.setOnMouseClicked(event -> Animation.flipTile(cardContainer, cardImage, !cardImage.isVisible()));
-
-GameObject object = new GameObject(GameObject.ObjectType.CROSS);       // tile view card creation
-TileView tile = new TileView(object);
-
-GameObject object2 = new GameObject(GameObject.ObjectType.MOON);
-TileView tile2 = new TileView(object2);
+cardContainer.setLayoutX(750);
+cardContainer.setLayoutY(150);
+pane.getChildren().add(cardContainer);
 
 Text text = new Text("<---- Click me!");
-text.setLayoutX(500);
+text.setLayoutX(600);
 text.setLayoutY(100);
 pane.getChildren().add(text);
 
 Button shake = new Button ("Shake");
 shake.setOnAction(event -> Animation.shakeTile(cardContainer));
-shake.setLayoutX(20);
-shake.setLayoutY(250);
+shake.setLayoutX(700);
+shake.setLayoutY(400);
 pane.getChildren().add(shake);
 
 Button pulse = new Button("Pulse");
 pulse.setOnAction(event -> Animation.pulseTile(cardContainer));
-pulse.setLayoutX(80);
-pulse.setLayoutY( 250);
+pulse.setLayoutX(770);
+pulse.setLayoutY( 400);
 pane.getChildren().add(pulse);
 
 Button fadeIn = new Button("Fade In");
 fadeIn.setOnAction(event -> Animation.fadeIn(cardContainer));
-fadeIn.setLayoutX(150);
-fadeIn.setLayoutY(250);
+fadeIn.setLayoutX(830);
+fadeIn.setLayoutY(400);
 pane.getChildren().add(fadeIn);
 
 Button fadeOut = new Button("Fade out");
 fadeOut.setOnAction(event -> Animation.fadeOut(cardContainer));
-fadeOut.setLayoutX(220);
-fadeOut.setLayoutY(250);
+fadeOut.setLayoutX(900);
+fadeOut.setLayoutY(400);
 pane.getChildren().add(fadeOut);
 
-GridPane grid = new GridPane();
-grid.add(cardContainer, 0, 0);
-grid.add(tile, 1, 0);
-grid.add(tile2, 2, 0);
-grid.setHgap(10);
-grid.setVgap(10);
-grid.setPadding(new Insets(20));
-grid.setAlignment(Pos.CENTER);
-pane.getChildren().add(grid);
 
 Scene scene = new Scene(pane);
 primaryStage.setTitle("Matching Game");

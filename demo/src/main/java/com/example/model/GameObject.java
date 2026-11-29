@@ -39,7 +39,7 @@ public class GameObject {
     private ObjectType type;
     private Image img;
     private Player owner;
-    private State state = State.HIDDEN;
+    private State state = State.REVEALED;
 
     public GameObject(ObjectType type) {
         this.type = type;
