@@ -36,10 +36,10 @@ public class GameObject {
         }
 
     }
-    private ObjectType type;
-    private Image img;
+    private final ObjectType type;
+    private final Image img;
     private Player owner;
-    private State state = State.REVEALED;
+    private State state = State.HIDDEN;
 
     public GameObject(ObjectType type) {
         this.type = type;
@@ -54,13 +54,13 @@ public class GameObject {
     public ObjectType getType() {
         return type;
     }
-    public void setObject(ObjectType type) {
-        this.type = type;
-    }
 
     public Image getImage() {
         return img;
     }
 
+    public boolean matches(GameObject object){
+        return object != null && object.getType() == this.type;
+    }
 
 }

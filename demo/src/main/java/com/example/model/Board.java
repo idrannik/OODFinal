@@ -15,9 +15,14 @@ import java.util.Collections;
 import com.example.model.GameObject.ObjectType;
 
 public class Board {
-    private Difficulty difficulty = Difficulty.MEDIUM;  //temp static difficulty
-    private final ArrayList<GameObject> tiles = new ArrayList<>(difficulty.getPairs()*2);
+    private Difficulty difficulty;
+    private ArrayList<GameObject> tiles = new ArrayList<>();
     private final ObjectType[] types = ObjectType.values();
+
+    public Board(Difficulty difficulty) {
+        this.difficulty = difficulty;
+        this.tiles = new ArrayList<>(difficulty.getPairs() * 2);
+    }
 
     public void generateBoard(){
         ArrayList<ObjectType> availableTypes = new ArrayList<>(Arrays.asList(types));

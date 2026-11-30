@@ -10,6 +10,7 @@ package com.example.view;
 
 import com.example.model.GameObject;
 import com.example.service.Animation;
+import com.example.view.InterfaceHandler;
 
 import javafx.geometry.Insets;
 import javafx.scene.Cursor;
@@ -30,9 +31,7 @@ public class TileView extends StackPane {
 
         this.card = new Rectangle(100, 150, Color.LIGHTSTEELBLUE);
 
-        this.setOnMouseClicked(event ->
-            Animation.flipTile(this, imageView, !imageView.isVisible())     //move click handling to interfaceHandler eventually
-        );
+        
 
         imageView.setFitWidth(80);
         imageView.setFitHeight(80);
@@ -47,7 +46,6 @@ public class TileView extends StackPane {
 
         this.getChildren().addAll(card, imageView);
     }
-
 
     public GameObject getGameObject(){
         return object;

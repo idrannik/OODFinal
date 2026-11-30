@@ -13,15 +13,15 @@ import javafx.scene.media.AudioClip;
 import javafx.scene.media.MediaPlayer;
 
 public class AudioHandler {
-    MediaPlayer bgMusic = new MediaPlayer(null);        //These methods work just need to add sounds
-    AudioClip flipFx = new AudioClip(null);
-    AudioClip matchFx = new AudioClip(null);
-    AudioClip mismatchFx = new AudioClip(null);
-    AudioClip turnFx = new AudioClip(null);
+    private MediaPlayer bgMusic = new MediaPlayer(null);        //These methods work just need to add sounds
+    private AudioClip flipFx = new AudioClip(null);
+    private AudioClip matchFx = new AudioClip(null);
+    private AudioClip mismatchFx = new AudioClip(null);
+    private AudioClip turnFx = new AudioClip(null);
     
-    Double musicVolume;
-    Double fxVolume;
-    Boolean muted;
+    private Double musicVolume;
+    private Double fxVolume;
+    private boolean muted = false;
 
     public void playBgMusic(){
         bgMusic.play();
@@ -56,11 +56,8 @@ public class AudioHandler {
     }
 
     public void toggleMute(){
+        muted = !muted;
         bgMusic.setMute(!bgMusic.isMute());
-        if (!muted) {
-            muted = true;
-        } 
-        muted = false;
     }
 
     public void setMusicVolume(Double volume){
