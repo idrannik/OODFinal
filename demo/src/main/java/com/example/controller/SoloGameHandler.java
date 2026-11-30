@@ -1,6 +1,8 @@
 package com.example.controller;
+import com.example.service.AudioHandler;
 import com.example.service.Hints;
 import com.example.view.InterfaceHandler;
+import com.example.service.AudioHandler;
 import com.example.model.Difficulty;
 import com.example.model.Player;
 
@@ -9,13 +11,13 @@ public class SoloGameHandler extends GameHandler implements Hints{
     private Player player;
     private int totalLevels;
 
-    public SoloGameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler) {
-    super(difficulty, interfaceHandler);
+    public SoloGameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler) {
+    super(difficulty, interfaceHandler, audioHandler);
 
     }
 
     public void nextLevel(){
-
+        
     }
 
     @Override 
@@ -30,14 +32,17 @@ public class SoloGameHandler extends GameHandler implements Hints{
 
     @Override 
     public void onBoardComplete(){
-        
+        if (getCurrentLevel() < totalLevels) {
+        nextLevel();
+    } else {
+        endGame();
     }
-
+    }
 
     @Override
     public void endGame() {
         //display results
-
+        System.out.println("You win!");
     }
 
     public int getRemainingHints() {

@@ -12,4 +12,22 @@ package com.example.service;
 
 public class GameTimer {
     private int remainingSeconds;
+
+
+    public void startTimer(){
+
+    }
+
+    public void pauseTimer(){
+
+    }
+
+    public void stopTimer(){
+        
+    }
+
+    public int getSeconds(){
+        return remainingSeconds;
+    }
+
 }

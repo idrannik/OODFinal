@@ -14,16 +14,20 @@ import com.example.model.Difficulty;
 import com.example.model.GameObject;
 import com.example.service.GameTimer;
 import com.example.view.TileView;
+import com.example.service.AudioHandler;
 
 import javafx.animation.PauseTransition;
 
 import com.example.view.InterfaceHandler;
 import com.example.service.Animation;
+import com.example.service.AudioHandler;
+
 import javafx.util.Duration;
 
 
 public abstract class GameHandler {
-    private int currentLevel;
+    private AudioHandler audioHandler;
+    private int currentLevel = 1;
     private Board board;
     private InterfaceHandler interfaceHandler;
     private GameObject firstSelected;
@@ -31,14 +35,11 @@ public abstract class GameHandler {
     private boolean inputLocked = false;
     private GameTimer timer;
 
-    private enum GameMode{
-        SOLO, MULTIPLAYER
-    }
-
-    public GameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler){
+    public GameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler){
         this.board = new Board(difficulty);
         this.currentLevel = 1;
         this.interfaceHandler = interfaceHandler;
+        this.audioHandler = audioHandler;
     }
 
     public void selectTile(GameObject object){
@@ -49,6 +50,7 @@ public abstract class GameHandler {
         object.setTileState(GameObject.State.REVEALED);
         TileView tile = interfaceHandler.getTileView(object);
         Animation.flipTile(tile, tile.getImageView(), true);
+        audioHandler.playFlipFx();
 
         if(firstSelected == null) {
             firstSelected = object;
@@ -58,7 +60,7 @@ public abstract class GameHandler {
             checkMatch();
 
             PauseTransition pause = new PauseTransition(Duration.millis(400));
-           pause.setOnFinished(event -> {
+            pause.setOnFinished(event -> {
                 if (checkMatch()) {
                     handleMatch();
                 } else {
@@ -76,12 +78,14 @@ public abstract class GameHandler {
     }
 
     public void handleMatch() {
+        inputLocked = true;
         TileView tile1 = interfaceHandler.getTileView(firstSelected);
         TileView tile2 = interfaceHandler.getTileView(secondSelected);
 
         firstSelected.setTileState(GameObject.State.MATCHED);
         secondSelected.setTileState(GameObject.State.MATCHED);
 
+        audioHandler.playMatchFx();
         Animation.pulseTile(tile1);
         Animation.pulseTile(tile2);
 
@@ -89,15 +93,20 @@ public abstract class GameHandler {
         Animation.fadeOut(tile2);
         onMatch();
         resetSelection();
+        if(board.isComplete()) {
+            onBoardComplete();
+        }
     }
 
     public void handleMismatch() {
+        inputLocked = true;
         TileView tile1 = interfaceHandler.getTileView(firstSelected);
         TileView tile2 = interfaceHandler.getTileView(secondSelected);
 
         firstSelected.setTileState(GameObject.State.HIDDEN);
         secondSelected.setTileState(GameObject.State.HIDDEN);
         
+        audioHandler.playMismatchFx();
         Animation.shakeTile(tile1);
         Animation.shakeTile(tile2);
 
@@ -125,6 +134,14 @@ public abstract class GameHandler {
 
     public Board getBoard() {
         return board;
+    }
+
+    public void setInputLocked(boolean locked) {
+        this.inputLocked = locked;
+    }
+
+    public int getCurrentLevel(){
+        return currentLevel;
     }
 
     public abstract void onMatch();

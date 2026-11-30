@@ -11,11 +11,13 @@ package com.example;
 
 import com.example.model.GameObject;
 import com.example.service.Animation;
+import com.example.service.AudioHandler;
 import com.example.view.InterfaceHandler;
 import com.example.view.TileView;
 import com.example.controller.SoloGameHandler;
 import com.example.model.Board;
 import com.example.model.Difficulty;
+import com.example.service.AudioHandler;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -58,9 +60,14 @@ pane.setPrefWidth(1000);
 pane.setPrefHeight(800);
 pane.setPadding(new Insets(5, 5, 5, 5));
 
+
+AudioHandler audioHandler = new AudioHandler();
+audioHandler.playBgMusic();
+audioHandler.setMusicVolume(0.1);
+
 InterfaceHandler ui = new InterfaceHandler();
 
-SoloGameHandler game = new SoloGameHandler(Difficulty.MEDIUM, ui);
+SoloGameHandler game = new SoloGameHandler(Difficulty.MEDIUM, ui, audioHandler);
 
 game.getBoard().generateBoard();
 

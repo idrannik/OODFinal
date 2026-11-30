@@ -39,7 +39,7 @@ public class Animation {
         shake.setFromX(3);
         shake.setToX(-3);
         shake.setAutoReverse(true);
-        shake.setCycleCount(5);
+        shake.setCycleCount(6);
         shake.setOnFinished(event -> node.setTranslateX(0));
         shake.play();
 

@@ -16,15 +16,20 @@ import com.example.model.Board;
 import com.example.model.GameObject;
 import com.example.view.InterfaceHandler;
 import com.example.service.Animation;
+import javafx.util.Duration;
+import javafx.animation.Timeline;
+import javafx.animation.KeyFrame;
 
+import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.GridPane;
 
 public class InterfaceHandler {
     private final HashMap<GameObject, TileView> tileViews = new HashMap<>();
-
+    
     public GridPane generateGrid(Board board, GameHandler game){
+        game.setInputLocked(true);
         tileViews.clear();
         GridPane grid = new GridPane();
 
@@ -39,6 +44,14 @@ public class InterfaceHandler {
             grid.add(tile, column, row);
             tileViews.put(tile.getGameObject(), tile);
 
+            tile.setOpacity(0.0);
+            PauseTransition delay = new PauseTransition(
+                Duration.millis(i * 50)
+            );
+
+            delay.setOnFinished(event -> Animation.fadeIn(tile));  // fade-in tiles in when drawn after delay
+            delay.play();
+
             tile.setOnMouseClicked(event ->
             game.selectTile(tile.getGameObject()));
         }
@@ -48,11 +61,30 @@ public class InterfaceHandler {
         grid.setPadding(new Insets(20));
         grid.setAlignment(Pos.CENTER);
 
+        Timeline intro = new Timeline(
+            new KeyFrame(Duration.millis(1700), event -> revealAllTiles()),     // pre-game memorization section
+            new KeyFrame(Duration.millis(4000), event -> hideAllTiles()),
+            new KeyFrame(Duration.millis(4300), event -> game.setInputLocked(false))
+        );
+        intro.play();
+
         return grid;
     }
 
      public TileView getTileView(GameObject object) {
         return tileViews.get(object);
+    }
+
+    public void revealAllTiles() {
+        for (TileView tile : tileViews.values()){
+            Animation.flipTile(tile, tile.getImageView(), true);
+        }
+    }
+
+    public void hideAllTiles() {
+        for (TileView tile : tileViews.values()){
+        Animation.flipTile(tile, tile.getImageView(), false);
+        }
     }
 
 }

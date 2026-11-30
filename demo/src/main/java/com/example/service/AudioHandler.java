@@ -11,19 +11,21 @@
 package com.example.service;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.Media;
 
 public class AudioHandler {
-    private MediaPlayer bgMusic = new MediaPlayer(null);        //These methods work just need to add sounds
-    private AudioClip flipFx = new AudioClip(null);
-    private AudioClip matchFx = new AudioClip(null);
-    private AudioClip mismatchFx = new AudioClip(null);
-    private AudioClip turnFx = new AudioClip(null);
+    private MediaPlayer bgMusic = new MediaPlayer(new Media(getClass().getResource("/audio/Soundtrack.mp3").toExternalForm()));        //These methods work just need to add sounds
+    private AudioClip flipFx = new AudioClip(getClass().getResource("/audio/flip.mp3").toExternalForm());
+    private AudioClip matchFx = new AudioClip(getClass().getResource("/audio/match.mp3").toExternalForm());
+    private AudioClip mismatchFx = new AudioClip(getClass().getResource("/audio/shake.mp3").toExternalForm());
+    private AudioClip turnFx;
     
-    private Double musicVolume;
-    private Double fxVolume;
+    private Double musicVolume = 0.1;;
+    private Double fxVolume = 0.4;
     private boolean muted = false;
 
     public void playBgMusic(){
+        bgMusic.setCycleCount(MediaPlayer.INDEFINITE);
         bgMusic.play();
     }
 
