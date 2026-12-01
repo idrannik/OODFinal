@@ -30,6 +30,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
@@ -67,13 +68,23 @@ audioHandler.setMusicVolume(0.1);
 
 InterfaceHandler ui = new InterfaceHandler();
 
-SoloGameHandler game = new SoloGameHandler(Difficulty.HARD, ui, audioHandler);
+SoloGameHandler game = new SoloGameHandler(Difficulty.MEDIUM, ui, audioHandler);
 
 game.getBoard().generateBoard();
 
 GridPane grid = ui.generateGrid(game.getBoard(), game);
 
 pane.getChildren().add(grid);
+
+VBox layout = new VBox(10);
+layout.setAlignment(Pos.CENTER);
+layout.getChildren().addAll(
+    ui.generateTimer(game),
+    grid
+);
+
+pane.getChildren().add(layout);
+
 
 // Board board = new Board(Difficulty.EASY);
 // board.generateBoard();

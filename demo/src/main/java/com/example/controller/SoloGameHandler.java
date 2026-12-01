@@ -2,6 +2,7 @@ package com.example.controller;
 import com.example.service.AudioHandler;
 import com.example.service.Hints;
 import com.example.view.InterfaceHandler;
+import com.example.service.GameTimer;
 
 
 import com.example.model.Difficulty;
@@ -11,9 +12,13 @@ public class SoloGameHandler extends GameHandler implements Hints{
     private int remainingHints;
     private Player player;
     private int totalLevels;
+    
+    
 
     public SoloGameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler) {
     super(difficulty, interfaceHandler, audioHandler);
+    timer = new GameTimer(difficulty.getSeconds());
+    timer.setOnExpire(this::endGame);
 
     }
 

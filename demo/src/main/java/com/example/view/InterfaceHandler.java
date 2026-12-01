@@ -22,10 +22,13 @@ import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.beans.property.StringProperty;
 
 public class InterfaceHandler {
     private final HashMap<GameObject, TileView> tileViews = new HashMap<>();
+    private final Label timerLabel = new Label();
     
     public GridPane generateGrid(Board board, GameHandler game){
         game.setInputLocked(true);
@@ -63,11 +66,24 @@ public class InterfaceHandler {
         Timeline intro = new Timeline(
             new KeyFrame(Duration.millis(1700), event -> revealAllTiles()),     // pre-game memorization section
             new KeyFrame(Duration.millis(4000), event -> hideAllTiles()),
-            new KeyFrame(Duration.millis(4300), event -> game.setInputLocked(false))
+            new KeyFrame(Duration.millis(4300), event -> {
+                game.setInputLocked(false);
+                game.getTimer().startTimer();
+            })
         );
-        intro.play();
 
+        intro.play();
         return grid;
+    }
+
+    public Label generateTimer(GameHandler game) {
+        timerLabel.textProperty().unbind();
+
+        timerLabel.textProperty().bind(
+            game.getTimer().secondsProperty().asString("Time: %d")
+        );
+
+        return timerLabel;
     }
 
      public TileView getTileView(GameObject object) {

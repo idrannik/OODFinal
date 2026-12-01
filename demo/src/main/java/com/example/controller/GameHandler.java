@@ -29,7 +29,7 @@ public abstract class GameHandler {
     private GameObject firstSelected;
     private GameObject secondSelected;
     protected boolean inputLocked = false;
-    private GameTimer timer;
+    protected GameTimer timer;
 
     public GameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler){
         this.board = new Board(difficulty);
@@ -137,6 +137,10 @@ public abstract class GameHandler {
 
     public int getCurrentLevel(){
         return currentLevel;
+    }
+
+    public GameTimer getTimer() {
+        return timer;
     }
 
     public abstract void onMatch();
