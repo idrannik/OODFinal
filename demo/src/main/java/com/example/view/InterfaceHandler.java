@@ -24,11 +24,27 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import javafx.beans.property.StringProperty;
+import javafx.scene.layout.VBox;
 
 public class InterfaceHandler {
     private final HashMap<GameObject, TileView> tileViews = new HashMap<>();
     private final Label timerLabel = new Label();
+    private final VBox root = new VBox(10);
+
+    public InterfaceHandler(){
+        root.setAlignment(Pos.CENTER);
+    }
+
+    public VBox getRoot() { 
+        return root; 
+    }
+
+    public void showLevel(GameHandler game) {
+        root.getChildren().setAll(
+            generateTimer(game),
+            generateGrid(game.getBoard(), game)
+        );
+    }
     
     public GridPane generateGrid(Board board, GameHandler game){
         game.setInputLocked(true);

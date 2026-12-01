@@ -72,4 +72,8 @@ public class Board {
         return difficulty.getRows();
     }
 
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+
 }

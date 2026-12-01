@@ -25,9 +25,9 @@ public abstract class GameHandler {
     protected  AudioHandler audioHandler;
     private int currentLevel = 1;
     private Board board;
-    private InterfaceHandler interfaceHandler;
-    private GameObject firstSelected;
-    private GameObject secondSelected;
+    protected InterfaceHandler interfaceHandler;
+    protected GameObject firstSelected;
+    protected GameObject secondSelected;
     protected boolean inputLocked = false;
     protected GameTimer timer;
 
@@ -117,7 +117,17 @@ public abstract class GameHandler {
         resetSelection();
     }
 
-      public void resetSelection(){
+    protected void loadLevel(Difficulty difficulty) {
+        board = new Board(difficulty);
+        board.generateBoard();
+        resetSelection();
+    }
+
+    protected void incrementLevel() {
+        currentLevel++;
+    }
+
+    public void resetSelection(){
         firstSelected = null;
         secondSelected = null;
         inputLocked = false;
