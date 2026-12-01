@@ -1,6 +1,7 @@
 package com.example.controller;
 import com.example.model.Difficulty;
 import com.example.model.Player;
+import com.example.service.AudioHandler;
 import com.example.view.InterfaceHandler;
 
 
@@ -10,8 +11,8 @@ public class MultiplayerGameHandler extends GameHandler {
     private Player activePlayer;
     private boolean turnTimerEnabled;
     
-    public MultiplayerGameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler) {
-    super(difficulty, interfaceHandler);
+    public MultiplayerGameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler) {
+    super(difficulty, interfaceHandler, audioHandler);
 
     }
 

@@ -23,7 +23,11 @@ public class GameObject {
         GEM("/imgs/gem.png"),
         DIAMOND("/imgs/diamond.png"),
         CROSS("/imgs/cross.png"),
-        MOON("/imgs/moon.png");
+        MOON("/imgs/moon.png"),
+        SUN("/imgs/sun.png"),
+        PUZZLE("/imgs/puzzle.png"),
+        FLOWER("/imgs/flower.png"),
+        PIZZA("/imgs/pizza.png");
 
         private final String imagePath;
 

@@ -67,7 +67,7 @@ audioHandler.setMusicVolume(0.1);
 
 InterfaceHandler ui = new InterfaceHandler();
 
-SoloGameHandler game = new SoloGameHandler(Difficulty.MEDIUM, ui, audioHandler);
+SoloGameHandler game = new SoloGameHandler(Difficulty.HARD, ui, audioHandler);
 
 game.getBoard().generateBoard();
 

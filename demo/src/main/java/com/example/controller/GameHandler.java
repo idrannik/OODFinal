@@ -15,24 +15,20 @@ import com.example.model.GameObject;
 import com.example.service.GameTimer;
 import com.example.view.TileView;
 import com.example.service.AudioHandler;
-
 import javafx.animation.PauseTransition;
-
 import com.example.view.InterfaceHandler;
 import com.example.service.Animation;
-import com.example.service.AudioHandler;
-
 import javafx.util.Duration;
 
 
 public abstract class GameHandler {
-    private AudioHandler audioHandler;
+    protected  AudioHandler audioHandler;
     private int currentLevel = 1;
     private Board board;
     private InterfaceHandler interfaceHandler;
     private GameObject firstSelected;
     private GameObject secondSelected;
-    private boolean inputLocked = false;
+    protected boolean inputLocked = false;
     private GameTimer timer;
 
     public GameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler){
@@ -57,7 +53,6 @@ public abstract class GameHandler {
         } else {
             secondSelected = object;
             inputLocked = true;
-            checkMatch();
 
             PauseTransition pause = new PauseTransition(Duration.millis(400));
             pause.setOnFinished(event -> {

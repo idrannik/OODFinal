@@ -9,9 +9,6 @@
 package com.example.view;
 
 import com.example.model.GameObject;
-import com.example.service.Animation;
-import com.example.view.InterfaceHandler;
-
 import javafx.geometry.Insets;
 import javafx.scene.Cursor;
 import javafx.scene.image.ImageView;
