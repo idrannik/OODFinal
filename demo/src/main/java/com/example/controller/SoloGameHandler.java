@@ -1,15 +1,13 @@
 package com.example.controller;
+import com.example.model.Difficulty;
+import com.example.model.Player;
 import com.example.service.AudioHandler;
+import com.example.service.GameTimer;
 import com.example.service.Hints;
 import com.example.view.InterfaceHandler;
 
 import javafx.animation.PauseTransition;
-
-import com.example.service.GameTimer;
 import javafx.util.Duration;
-
-import com.example.model.Difficulty;
-import com.example.model.Player;
 
 public class SoloGameHandler extends GameHandler implements Hints{
     private int remainingHints;
@@ -79,7 +77,7 @@ public class SoloGameHandler extends GameHandler implements Hints{
 
     public void getHint() {
         
-        firstSelected = hint; 
+        //firstSelected = hint; 
         System.out.println("Used hint");
         player.subScore(50);
     }
