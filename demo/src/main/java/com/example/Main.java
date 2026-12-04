@@ -8,19 +8,17 @@
 
 package com.example;
 
-import com.example.service.AudioHandler;
-import com.example.view.InterfaceHandler;
 import com.example.controller.SoloGameHandler;
 import com.example.model.Difficulty;
-
+import com.example.service.AudioHandler;
+import com.example.view.InterfaceHandler;
+import com.example.view.Menu;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 
@@ -35,17 +33,24 @@ pane.setPrefHeight(800);
 pane.setPadding(new Insets(5, 5, 5, 5));
 
 
+
+
 AudioHandler audioHandler = new AudioHandler();
 audioHandler.playBgMusic();
 audioHandler.setMusicVolume(0.1);
 
 InterfaceHandler ui = new InterfaceHandler();
 
-SoloGameHandler game = new SoloGameHandler(Difficulty.EASY, ui, audioHandler);
+Menu mainMenu = new Menu();
+mainMenu.setOnSolo(() -> {
+    SoloGameHandler game = new SoloGameHandler(Difficulty.EASY, ui, audioHandler);
+    game.getBoard().generateBoard();
+    ui.showLevel(game);
+    pane.getChildren().setAll(ui.getRoot());   // replace menu with game
+});
 
-game.getBoard().generateBoard();
-ui.showLevel(game);
-pane.getChildren().add(ui.getRoot());
+pane.getChildren().add(mainMenu);
+
 
 
 Scene scene = new Scene(pane);

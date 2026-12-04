@@ -23,11 +23,13 @@ public class MultiplayerGameHandler extends GameHandler {
     @Override 
     public void onMatch() {
         System.out.println("Match Found");
+        activePlayer.addScore(100);
     }
 
     @Override 
     public void onMismatch() {
         System.out.println("Incorrect Match");
+        activePlayer.subScore(20);
     }
 
     @Override 
@@ -38,7 +40,9 @@ public class MultiplayerGameHandler extends GameHandler {
     @Override
     public void endGame() {
         //determine winner and display results
-
+        Player winner = (player1.getScore() > player2.getScore()) ? player1 : player2;
+        System.out.println("");
+        
     }
 
 }
