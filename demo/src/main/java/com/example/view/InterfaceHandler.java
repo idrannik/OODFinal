@@ -22,6 +22,7 @@ import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -34,9 +35,20 @@ public class InterfaceHandler {
     private final HBox scoreBox = new HBox(15);
     private final VBox root = new VBox(10);
 
+    private final Button menuButton = new Button("Main Menu");
+    private GameHandler currentGame;
+    private Timeline intro;
+    private Runnable onMainMenu;
+
     public InterfaceHandler(){
         root.setAlignment(Pos.CENTER);
         scoreBox.setAlignment(Pos.CENTER);
+
+        menuButton.setOnAction(event -> {
+            if (intro != null) intro.stop();
+            if (currentGame != null) currentGame.stopGame();
+            if (onMainMenu != null) onMainMenu.run();
+        });
     }
 
     public VBox getRoot() { 
@@ -58,13 +70,15 @@ public class InterfaceHandler {
     }
     
     public void showLevel(GameHandler game) {
-        updateScores(game);
-        root.getChildren().setAll(
-            generateTimer(game),
-            scoreBox,
-            generateGrid(game.getBoard(), game)
-        );
-    }
+    currentGame = game;
+    updateScores(game);
+    root.getChildren().setAll(
+        generateTimer(game),
+        scoreBox,
+        generateGrid(game.getBoard(), game),
+        menuButton
+    );
+}
     
     public GridPane generateGrid(Board board, GameHandler game){
         game.setInputLocked(true);
@@ -99,7 +113,8 @@ public class InterfaceHandler {
         grid.setPadding(new Insets(20));
         grid.setAlignment(Pos.CENTER);
 
-        Timeline intro = new Timeline(
+       if (intro != null) intro.stop();
+       intro = new Timeline(
             new KeyFrame(Duration.millis(1700), event -> revealAllTiles()),     // pre-game memorization section
             new KeyFrame(Duration.millis(4000), event -> hideAllTiles()),
             new KeyFrame(Duration.millis(4300), event -> {
@@ -138,5 +153,9 @@ public class InterfaceHandler {
         Animation.flipTile(tile, tile.getImageView(), false);
         }
     }
+
+    public void setOnMainMenu(Runnable action) {
+    onMainMenu = action;
+}
 
 }

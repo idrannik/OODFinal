@@ -60,6 +60,7 @@ mainMenu.setOnMulti(() -> {
     
     
 pane.getChildren().add(mainMenu);
+ui.setOnMainMenu(() -> pane.getChildren().setAll(mainMenu));
 
 Scene scene = new Scene(pane);
 primaryStage.setTitle("Matching Game");

@@ -13,7 +13,7 @@ import javafx.util.Duration;
 
 public class SoloGameHandler extends GameHandler implements Hints{
     private int remainingHints;
-    private Player player = new Player("player1");
+    private Player player = new Player("Player 1");
     
 
     public SoloGameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler) {

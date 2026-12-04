@@ -156,6 +156,11 @@ public abstract class GameHandler {
     public GameTimer getTimer() {
         return timer;
     }
+    
+    public void stopGame() {
+    inputLocked = true;
+    if (timer != null) timer.stopTimer();
+}
 
     public abstract void onMatch();
 

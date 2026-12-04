@@ -21,8 +21,8 @@ public class MultiplayerGameHandler extends GameHandler {
     super(difficulty, interfaceHandler, audioHandler);
     timer = new GameTimer(difficulty.getSeconds());
         timer.setOnExpire(this::endGame);
-        player1 = new Player("Player1");
-        player2 = new Player("Player2");
+        player1 = new Player("Player 1");
+        player2 = new Player("Player 2");
         activePlayer = player1;
         System.out.println("Active Player: " + activePlayer.getUsername());
     }
