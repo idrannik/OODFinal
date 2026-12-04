@@ -9,15 +9,19 @@
 
 package com.example.controller;
 
+import java.util.List;
+
 import com.example.model.Board;
 import com.example.model.Difficulty;
 import com.example.model.GameObject;
-import com.example.service.GameTimer;
-import com.example.view.TileView;
-import com.example.service.AudioHandler;
-import javafx.animation.PauseTransition;
-import com.example.view.InterfaceHandler;
+import com.example.model.Player;
 import com.example.service.Animation;
+import com.example.service.AudioHandler;
+import com.example.service.GameTimer;
+import com.example.view.InterfaceHandler;
+import com.example.view.TileView;
+
+import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
 
@@ -160,5 +164,11 @@ public abstract class GameHandler {
     public abstract void onBoardComplete();
 
     public abstract void endGame();
+
+    public abstract List<Player> getPlayers();
+
+    public abstract Player getActivePlayer();
+
+
 
 }

@@ -1,4 +1,6 @@
 package com.example.controller;
+import java.util.List;
+
 import com.example.model.Difficulty;
 import com.example.model.Player;
 import com.example.service.AudioHandler;
@@ -42,6 +44,7 @@ public class SoloGameHandler extends GameHandler implements Hints{
         System.out.println(player.getUsername() + ":\n");
         player.addScore(100);
         player.addMatch();
+        interfaceHandler.updateScores(this);
         System.out.println("Score:" + player.getScore());
         System.out.println("Matches:" +player.getMatches());
     }
@@ -50,6 +53,7 @@ public class SoloGameHandler extends GameHandler implements Hints{
     public void onMismatch() {
         System.out.println("Incorrect Match\n");
         player.subScore(20);
+        interfaceHandler.updateScores(this);
         System.out.println("Score:" + player.getScore());
         System.out.println("Matches:" +player.getMatches());
     }
@@ -83,4 +87,9 @@ public class SoloGameHandler extends GameHandler implements Hints{
         player.subScore(50);
     }
 
+    @Override
+    public List<Player> getPlayers() { return List.of(player); }
+
+    @Override
+    public Player getActivePlayer() { return player; }
 }

@@ -14,34 +14,54 @@ import java.util.HashMap;
 import com.example.controller.GameHandler;
 import com.example.model.Board;
 import com.example.model.GameObject;
-import com.example.view.InterfaceHandler;
+import com.example.model.Player;
 import com.example.service.Animation;
-import javafx.util.Duration;
-import javafx.animation.Timeline;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 public class InterfaceHandler {
     private final HashMap<GameObject, TileView> tileViews = new HashMap<>();
     private final Label timerLabel = new Label();
+    private final HBox scoreBox = new HBox(15);
     private final VBox root = new VBox(10);
 
     public InterfaceHandler(){
         root.setAlignment(Pos.CENTER);
+        scoreBox.setAlignment(Pos.CENTER);
     }
 
     public VBox getRoot() { 
         return root; 
     }
 
+    
+    public void updateScores(GameHandler game) {
+        scoreBox.getChildren().clear();
+        for (Player p : game.getPlayers()) {
+            Label label = new Label(p.getUsername() + ": " + p.getScore());
+            label.setPadding(new Insets(5, 12, 5, 12));
+
+            if (game.getPlayers().size() > 1 && p == game.getActivePlayer()) {
+                label.setStyle("-fx-background-color: gold; -fx-background-radius: 8; -fx-font-weight: bold;");
+            }
+            scoreBox.getChildren().add(label);
+        }
+    }
+    
     public void showLevel(GameHandler game) {
+        updateScores(game);
         root.getChildren().setAll(
             generateTimer(game),
+            scoreBox,
             generateGrid(game.getBoard(), game)
         );
     }
@@ -101,6 +121,7 @@ public class InterfaceHandler {
 
         return timerLabel;
     }
+
 
      public TileView getTileView(GameObject object) {
         return tileViews.get(object);

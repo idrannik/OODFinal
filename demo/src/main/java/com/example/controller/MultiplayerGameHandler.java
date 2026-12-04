@@ -1,4 +1,6 @@
 package com.example.controller;
+import java.util.List;
+
 import com.example.model.Difficulty;
 import com.example.model.Player;
 import com.example.service.AudioHandler;
@@ -52,6 +54,7 @@ public class MultiplayerGameHandler extends GameHandler {
         System.out.println("Match Found\n");
         activePlayer.addScore(100);
         activePlayer.addMatch();
+        interfaceHandler.updateScores(this);
         System.out.println(activePlayer.getUsername() + ":\n");
         System.out.println("Score:" + activePlayer.getScore());
         System.out.println("Matches:" +activePlayer.getMatches());
@@ -66,6 +69,7 @@ public class MultiplayerGameHandler extends GameHandler {
         System.out.println("Score:" + activePlayer.getScore());
         System.out.println("Matches:" +activePlayer.getMatches());
         switchTurn();
+        interfaceHandler.updateScores(this);
     }
 
     @Override 
@@ -85,5 +89,11 @@ public class MultiplayerGameHandler extends GameHandler {
         System.out.println("");
         
     }
+
+    @Override
+    public List<Player> getPlayers() { return List.of(player1, player2); }
+
+    @Override
+    public Player getActivePlayer() { return activePlayer; }
 
 }
