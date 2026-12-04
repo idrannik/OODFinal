@@ -8,11 +8,12 @@
 
 package com.example;
 
+import com.example.controller.MultiplayerGameHandler;
 import com.example.controller.SoloGameHandler;
 import com.example.model.Difficulty;
 import com.example.service.AudioHandler;
 import com.example.view.InterfaceHandler;
-import com.example.view.Menu;
+import com.example.view.MainMenu;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -41,7 +42,7 @@ audioHandler.setMusicVolume(0.1);
 
 InterfaceHandler ui = new InterfaceHandler();
 
-Menu mainMenu = new Menu();
+MainMenu mainMenu = new MainMenu();
 mainMenu.setOnSolo(() -> {
     SoloGameHandler game = new SoloGameHandler(Difficulty.EASY, ui, audioHandler);
     game.getBoard().generateBoard();
@@ -49,9 +50,16 @@ mainMenu.setOnSolo(() -> {
     pane.getChildren().setAll(ui.getRoot());   // replace menu with game
 });
 
+
+mainMenu.setOnMulti(() -> {
+    MultiplayerGameHandler game = new MultiplayerGameHandler(Difficulty.EASY, ui, audioHandler);
+    game.getBoard().generateBoard();
+    ui.showLevel(game);
+    pane.getChildren().setAll(ui.getRoot());   // replace menu with game
+});
+    
+    
 pane.getChildren().add(mainMenu);
-
-
 
 Scene scene = new Scene(pane);
 primaryStage.setTitle("Matching Game");

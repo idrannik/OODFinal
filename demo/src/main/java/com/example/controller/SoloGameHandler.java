@@ -11,7 +11,7 @@ import javafx.util.Duration;
 
 public class SoloGameHandler extends GameHandler implements Hints{
     private int remainingHints;
-    private Player player = new Player();
+    private Player player = new Player("player1");
     
 
     public SoloGameHandler(Difficulty difficulty, InterfaceHandler interfaceHandler, AudioHandler audioHandler) {
@@ -38,19 +38,20 @@ public class SoloGameHandler extends GameHandler implements Hints{
 
     @Override 
     public void onMatch() {
-        System.out.println("Match Found");
+        System.out.println("Match Found\n");
+        System.out.println(player.getUsername() + ":\n");
         player.addScore(100);
         player.addMatch();
-        System.out.println(player.getScore());
-        System.out.println(player.getMatches());
+        System.out.println("Score:" + player.getScore());
+        System.out.println("Matches:" +player.getMatches());
     }
 
     @Override 
     public void onMismatch() {
-        System.out.println("Incorrect Match");
+        System.out.println("Incorrect Match\n");
         player.subScore(20);
-        System.out.println(player.getScore());
-        System.out.println(player.getMatches());
+        System.out.println("Score:" + player.getScore());
+        System.out.println("Matches:" +player.getMatches());
     }
 
     @Override 

@@ -17,7 +17,8 @@ public class Player {
     private int matches;
     private Image avatar;
 
-    public Player() {
+    public Player(String username) {
+        this.username = username;
         this.score = 0;
         this.matches = 0;
     }
@@ -56,6 +57,10 @@ public class Player {
     public void resetScore() {
         this.score = 0;
         this.matches = 0;
+    }
+
+    public String getUsername() {
+        return username;
     }
     
 }

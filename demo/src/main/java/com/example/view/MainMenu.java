@@ -16,13 +16,13 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
-public class Menu extends VBox {
+public class MainMenu extends VBox {
     private final Label title = new Label("Matching Game");
     private final Button soloButton = new Button("Solo");
     private final Button multiplayerButton = new Button("Two Players");
     private final Button quitButton = new Button("Quit");
 
-    public Menu() {
+    public MainMenu() {
         super(15);
         setAlignment(Pos.CENTER);
         setPadding(new Insets(20));
@@ -36,13 +36,11 @@ public class Menu extends VBox {
         getChildren().addAll(title, soloButton, multiplayerButton, quitButton);
     }
 
-    // TODO: call these from wherever the game is started (e.g. Main) to wire up each button
-
     public void setOnSolo(Runnable action) {
         soloButton.setOnAction(event -> action.run());
     }
 
-    public void setOnMultiplayer(Runnable action) {
+    public void setOnMulti(Runnable action) {
         multiplayerButton.setOnAction(event -> action.run());
     }
 
