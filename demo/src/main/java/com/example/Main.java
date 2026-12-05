@@ -16,6 +16,7 @@ import com.example.view.InterfaceHandler;
 import com.example.view.MainMenu;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -50,6 +51,8 @@ mainMenu.setOnSolo(() -> {
     pane.getChildren().setAll(ui.getRoot());   // replace menu with game
 });
 
+
+mainMenu.setOnQuit(Platform::exit);
 
 mainMenu.setOnMulti(() -> {
     MultiplayerGameHandler game = new MultiplayerGameHandler(Difficulty.EASY, ui, audioHandler);

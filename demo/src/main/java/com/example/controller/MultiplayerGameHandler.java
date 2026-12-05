@@ -82,13 +82,20 @@ public class MultiplayerGameHandler extends GameHandler {
         pause.play();
     }
 
-    @Override
-    public void endGame() {
-        //determine winner and display results
+@Override
+public void endGame() {
+    inputLocked = true;
+    timer.stopTimer();
+
+    String headline;
+    if (player1.getScore() == player2.getScore()) {
+        headline = "It's a tie!";
+    } else {
         Player winner = (player1.getScore() > player2.getScore()) ? player1 : player2;
-        System.out.println("");
-        
+        headline = winner.getUsername() + " wins!";
     }
+    interfaceHandler.showResults(headline, this);
+}
 
     @Override
     public List<Player> getPlayers() { return List.of(player1, player2); }

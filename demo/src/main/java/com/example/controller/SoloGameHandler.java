@@ -70,10 +70,10 @@ public class SoloGameHandler extends GameHandler implements Hints{
 
     @Override
     public void endGame() {
-        //display results
         inputLocked = true;
-        System.out.println("You win!");
         timer.stopTimer();
+        String headline = getBoard().isComplete() ? "You win!" : "Time's up!";
+        interfaceHandler.showResults(headline, this);
     }
 
     public int getRemainingHints() {
@@ -87,6 +87,7 @@ public class SoloGameHandler extends GameHandler implements Hints{
         player.subScore(50);
     }
 
+    
     @Override
     public List<Player> getPlayers() { return List.of(player); }
 

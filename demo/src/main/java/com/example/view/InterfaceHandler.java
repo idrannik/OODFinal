@@ -27,6 +27,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.util.Duration;
 
 public class InterfaceHandler {
@@ -54,6 +55,22 @@ public class InterfaceHandler {
     public VBox getRoot() { 
         return root; 
     }
+
+    public void showResults(String headline, GameHandler game) {
+    if (intro != null) intro.stop();
+
+    Label title = new Label(headline);
+    title.setFont(Font.font(30));
+
+    VBox scores = new VBox(5);
+    scores.setAlignment(Pos.CENTER);
+    for (Player p : game.getPlayers()) {
+        scores.getChildren().add(new Label(
+            p.getUsername() + ": " + p.getScore() + " points, " + p.getMatches() + " matches"));
+    }
+
+    root.getChildren().setAll(title, scores, menuButton);
+}
 
     
     public void updateScores(GameHandler game) {
