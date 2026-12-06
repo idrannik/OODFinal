@@ -29,6 +29,7 @@ public class MultiplayerGameHandler extends GameHandler {
 
      public void switchTurn(){
         activePlayer = (activePlayer == player1) ? player2 : player1;
+        audioHandler.playTurnFx();
         System.out.println("Active Player: " + activePlayer.getUsername());
     }
 
