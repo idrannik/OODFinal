@@ -18,7 +18,7 @@ public class AudioHandler {
     private AudioClip flipFx = new AudioClip(getClass().getResource("/audio/flip.mp3").toExternalForm());
     private AudioClip matchFx = new AudioClip(getClass().getResource("/audio/match.mp3").toExternalForm());
     private AudioClip mismatchFx = new AudioClip(getClass().getResource("/audio/shake.mp3").toExternalForm());
-    private AudioClip turnFx;
+    private AudioClip turnFx = new AudioClip(getClass().getResource("/audio/turn.mp3").toExternalForm());
     
     private Double musicVolume = 0.1;;
     private Double fxVolume = 0.4;
