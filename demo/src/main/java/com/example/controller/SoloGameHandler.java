@@ -12,7 +12,7 @@ import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
 public class SoloGameHandler extends GameHandler implements Hints{
-    private int remainingHints;
+    private int remainingHints = 2;
     private Player player = new Player("Player 1");
     
 
@@ -80,11 +80,20 @@ public class SoloGameHandler extends GameHandler implements Hints{
         return remainingHints;
     }
 
+    @Override
     public void getHint() {
-        
-        //firstSelected = hint; 
-        System.out.println("Used hint");
-        player.subScore(50);
+        if (inputLocked || remainingHints <= 0) return;
+        remainingHints--;
+
+        inputLocked = true;
+        interfaceHandler.showHiddenTiles(true);
+
+        PauseTransition pause = new PauseTransition(Duration.millis(450));
+        pause.setOnFinished(event -> {
+            interfaceHandler.showHiddenTiles(false);
+            inputLocked = false;
+        });
+        pause.play();
     }
 
     

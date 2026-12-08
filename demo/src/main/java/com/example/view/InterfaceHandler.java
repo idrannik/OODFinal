@@ -16,6 +16,7 @@ import com.example.model.Board;
 import com.example.model.GameObject;
 import com.example.model.Player;
 import com.example.service.Animation;
+import com.example.service.Hints;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
@@ -35,6 +36,7 @@ public class InterfaceHandler {
     private final Label timerLabel = new Label();
     private final HBox scoreBox = new HBox(15);
     private final VBox root = new VBox(10);
+    private final Button hintButton = new Button("Hint");
 
     private final Button menuButton = new Button("Main Menu");
     private GameHandler currentGame;
@@ -49,6 +51,14 @@ public class InterfaceHandler {
             if (intro != null) intro.stop();
             if (currentGame != null) currentGame.stopGame();
             if (onMainMenu != null) onMainMenu.run();
+        });
+
+        hintButton.setOnAction(event -> {
+        if (currentGame instanceof Hints) {
+            Hints game = (Hints) currentGame;
+            game.getHint();
+            hintButton.setText("Hint (" + game.getRemainingHints() + ")");
+        }
         });
     }
 
@@ -93,8 +103,12 @@ public class InterfaceHandler {
         generateTimer(game),
         scoreBox,
         generateGrid(game.getBoard(), game),
-        menuButton
-    );
+        menuButton);
+        if (game instanceof Hints) {
+            hintButton.setText("Hint (" + ((Hints) game).getRemainingHints() + ")");
+            root.getChildren().add(hintButton);
+        }
+
 }
     
     public GridPane generateGrid(Board board, GameHandler game){
@@ -170,6 +184,14 @@ public class InterfaceHandler {
         Animation.flipTile(tile, tile.getImageView(), false);
         }
     }
+
+    public void showHiddenTiles(boolean show) {
+    for (TileView tile : tileViews.values()) {
+        if (tile.getGameObject().getState() == GameObject.State.HIDDEN) {
+            Animation.flipTile(tile, tile.getImageView(), show);
+        }
+    }
+}
 
     public void setOnMainMenu(Runnable action) {
     onMainMenu = action;
