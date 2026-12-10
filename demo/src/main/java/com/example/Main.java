@@ -31,7 +31,7 @@ public void start(Stage primaryStage) {
 StackPane pane = new StackPane();
 pane.setAlignment(Pos.CENTER);
 pane.setPrefWidth(1000);
-pane.setPrefHeight(800);
+pane.setPrefHeight(1000);
 pane.setPadding(new Insets(5, 5, 5, 5));
 
 
